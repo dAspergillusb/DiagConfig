@@ -1,6 +1,5 @@
 from asyncio import sleep, create_subprocess_shell
 from asyncio.subprocess import PIPE
-from os import system
 from typing import Generator
 
 
