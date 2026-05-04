@@ -6,7 +6,8 @@ from typing import Generator
 
 class CreateTaskComputer:
 
-    def __init__(self, ip: str) -> None:
+    def __init__(self, root_pass: str, ip: str) -> None:
+        self.root_pass = root_pass
         self.ip = ip
         self.task_complete: list[bool] = [False for _ in range(5)]
 
@@ -41,13 +42,13 @@ class CreateTaskComputer:
             number=3
         )
         await self.__create_command(
-            f"scp root@{self.ip} components/scripts/configall.sh",
+            f"sshpass -p {self.root_pass}  scp root@{self.ip} components/scripts/configall.sh",
         number=4
         )
 
     async def __execute_generally_task(self) -> str:
         result = await self.__create_command(
-            command=f"ssh root@{self.ip} sh configall.sh",
+            command=f"sshpass -p {self.root_pass} ssh root@{self.ip} sh configall.sh",
             number=5
         )
         return result

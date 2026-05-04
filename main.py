@@ -1,3 +1,4 @@
+from os import system, popen
 from asyncio import run
 from components import CreateTaskComputer, LookForIPLocal
 
@@ -10,4 +11,5 @@ async def main():
     return "Good for you!"
 
 if __name__ == '__main__':
-    run(main())
+    # run(main())
+    print(popen("ssh > /dev/null").read())

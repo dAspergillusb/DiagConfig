@@ -1,2 +1,3 @@
-from CreateTaskComputer import CreateTaskComputer
-from LookForIPLocal import LookForIPLocal
+from .CreateTaskComputer import CreateTaskComputer
+from .LookForIPLocal import LookForIPLocal
+
