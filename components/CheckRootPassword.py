@@ -1,4 +1,4 @@
-from os import popen
+from subprocess import Popen, PIPE
 from .NoRootPassError import NoRootPassError
 
 class CheckRootPassword:
@@ -9,10 +9,14 @@ class CheckRootPassword:
         self.__check_root_password()
 
     def __check_root_password(self) -> bool:
-        check_pass: str = popen(f"echo '{self.root_pass}' | sudo -S ssh").read()
-        print(f"{check_pass=}")
+        check_pass: Popen[str] = Popen(
+            ["echo", f"'{self.root_pass}'", "|", "sudo", "-S", "ssh"],
+            text=True
+        )
+        stdout, stderr = check_pass.communicate()
+        print(f"{stdout=}\n{stderr=}")
         if self.len_argv <= 1:
             raise NoRootPassError("There in needed 'root_password' parameter! (like root_password=root_password)")
-        if check_pass.find('no password was provided') != -1:
+        if f"{stdout}".find('no password was provided') != -1:
             raise NoRootPassError("The input password is not correct!")
         return True
